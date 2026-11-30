@@ -115,6 +115,9 @@ export function renderCategoryPage(cat, allTests, origin) {
       <p class="hub-sub">${s.count} ${escapeHtml(name)} practice test${s.count === 1 ? "" : "s"} (${escapeHtml(priceBit)}) from teachers and coaching institutes. Attempt online, get your score instantly with a topic-wise report.</p>
       ${s.topics.length ? `<div class="chips">${s.topics.slice(0, 12).map((t) => `<span class="chip">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
       <div class="list">${list.map(testCard).join("")}</div>
+      <h2 style="font-family:'Zilla Slab',Georgia,serif;font-size:26px;margin:36px 0 10px">How to choose a ${escapeHtml(name)} mock test</h2>
+      <p class="hub-sub">Start with ${s.free ? "a free test" : "a short test"} to check your level, then work chapter by chapter on your weak topics, and take a full-length mock every week or two to build speed under exam timing. Each test above shows its number of questions, time limit, topics and price before you buy, and every test ends with an instant score, the correct answers and a topic-wise report.</p>
+      ${/neet/i.test(name) ? `<p class="hub-sub">Preparing for NEET? Also practise free <a href="https://www.yneet.in/neet-practice?utm_source=testmandi&amp;utm_medium=neet_hub">NEET chapter-wise PYQs</a> with answers and explanations on YNeet, from the same team.</p>` : ""}
       <div class="card promo" style="margin-top:28px">
         <h2>Teach ${escapeHtml(name)}? Sell your own mock tests here</h2>
         <p>List your ${escapeHtml(name)} tests on TestMandi and keep ${SELLER_SHARE}% of every sale. Buyers attempt them online and get instant reports; you get paid to your UPI or bank account.</p>

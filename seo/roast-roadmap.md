@@ -24,3 +24,14 @@ Also in the patch: added `/llms.txt` (live counts from the API), `X-Robots-Tag: 
 - `<meta name="keywords">` is ignored by Google; harmless
 - Organization `sameAs` is empty: add social profile URLs when you have them
 - Main JS bundle > 500 kB (Vite warning); split later for speed
+
+## Follow-up (2026-11-30)
+
+| # | Tier | Issue | Fix | Owner | Status |
+|---|---|---|---|---|---|
+| 1 | REVENUE | Free test pages printed "Price: ₹" with no amount (price 0 → empty string) | Shows "Free" (or ₹amount) | agent | shipped |
+| 2 | REVENUE | Test pages had no start/buy action in the crawlable HTML | "Start this free test" / "Buy for ₹X and start the test" link with what happens next | agent | shipped |
+| 3 | REVENUE | Homepage crawlable text was ~80 words plus hundreds of links | "How TestMandi works" section with live test/exam counts | agent | shipped |
+| 4 | REVENUE | Exam hubs were mostly a list of test cards | "How to choose a <exam> mock test" section; NEET hub links to YNeet chapter-wise PYQs | agent | shipped |
+| 5 | REVENUE | The only free NEET test has 4 questions (1 free of 367 NEET tests) | Publish a 20–30 question free NEET sample (and one per big exam) from the Raise seller account | Akbar | next |
+| 6 | COMPOUNDING | TestMandi and YNeet both target "NEET mock test" | Let YNeet own NEET in search; push TestMandi on multi-exam and "sell mock tests online" | Akbar | ongoing |

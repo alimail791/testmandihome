@@ -181,6 +181,9 @@ function renderHomeDirectory(allTests) {
       <h1>TestMandi — MCQ practice tests for NEET, JEE, UPSC, SSC, Banking &amp; more</h1>
       <p>Buy online MCQ practice tests and full mock tests for 30+ Indian competitive exams, with instant score reports and topic-wise breakdowns — or sell your own tests as a teacher or institute.</p>
       <p><a href="${SELLER_PATH}">Teachers and institutes: sell your mock tests on TestMandi and keep 80% of every sale</a></p>
+      <h2>How TestMandi works</h2>
+      <p>TestMandi is a marketplace for exam practice. Teachers, coaching institutes and exam-prep publishers list their MCQ tests; students pick a test for their exam, pay once (many tests are free) and attempt it online on any phone or laptop. The test is timed like the real exam, and the moment you submit you get your score, the correct answers and a topic-wise breakdown that shows which chapters to revise.</p>
+      <p>Pick your exam below to see every test for it, with the price, number of questions, time limit and topics covered. ${allTests.length} tests are live right now across ${byCategory.size} exam${byCategory.size === 1 ? "" : "s"}.</p>
       <nav aria-label="All tests">${sections}</nav>
       <nav aria-label="More from the TestMandi team">
         <h2>More from our team</h2>
@@ -209,6 +212,9 @@ function renderTestPageHtml(template, test, origin, allTests = []) {
   // Title rules live in src/seo.js (shared with the SPA).
   const title = seo.title;
   const url = `${origin}/tests/${test.id}/${slugify(test.title)}`;
+  // A free test has price 0, which used to print as "Price: ₹" with no amount.
+  const isFree = !(Number(test.price) > 0);
+  const priceLabel = isFree ? "Free" : `₹${Number(test.price)}`;
   const image = `${origin}/og-image.png`;
 
   let html = template;
@@ -235,7 +241,8 @@ function renderTestPageHtml(template, test, origin, allTests = []) {
     <div id="prerendered-seo-content">
       <h1>${escapeHtml(test.title)}</h1>
       <p>${escapeHtml(description)}</p>
-      <p>Category: ${escapeHtml(test.category || "General")} · Price: ₹${escapeHtml(test.price)} · Duration: ${escapeHtml(test.duration || "N/A")} minutes · ${escapeHtml(questionCount)} questions</p>
+      <p>Category: ${escapeHtml(test.category || "General")} · Price: ${priceLabel} · Duration: ${escapeHtml(test.duration || "N/A")} minutes · ${escapeHtml(questionCount)} questions</p>
+      <p><a href="${escapeHtml(url)}"><strong>${isFree ? "Start this free test" : `Buy for ${priceLabel} and start the test`}</strong></a>: sign up in a minute, attempt it online in your browser, and get your score, the correct answers and a topic-wise report as soon as you submit.</p>
       ${topics.length ? `<p>Topics covered: ${topics.map(escapeHtml).join(", ")}</p>` : ""}
       ${test.sellerName ? `<p>By ${escapeHtml(test.sellerName)}</p>` : ""}
       ${(() => {
