@@ -4438,11 +4438,20 @@ function SiteFooter({ onNavigate }) {
         <FileText size={16} /> Terms of Service
       </button>
       <span style={{ display: "inline-flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-        <span style={{ color: "#9ca3af" }}>Also from us:</span>
-        <a href="https://www.classcoach.in/?utm_source=testmandi&utm_medium=footer" target="_blank" rel="noopener noreferrer" style={{ color: "#1c2b4a", fontWeight: 600, textDecoration: "none" }}>ClassCoach</a>
-        <a href="https://vasulbook.com/?utm_source=testmandi&utm_medium=footer" target="_blank" rel="noopener noreferrer" style={{ color: "#1c2b4a", fontWeight: 600, textDecoration: "none" }}>VasulBook</a>
-        <a href="https://www.yneet.in/?utm_source=testmandi&utm_medium=footer" target="_blank" rel="noopener noreferrer" style={{ color: "#1c2b4a", fontWeight: 600, textDecoration: "none" }}>YNeet</a>
-        <a href="https://www.flystudies.com/?utm_source=testmandi&utm_medium=footer" target="_blank" rel="noopener noreferrer" style={{ color: "#1c2b4a", fontWeight: 600, textDecoration: "none" }}>FlyStudies</a>
+        <span style={{ color: "#9ca3af" }}>Our websites:</span>
+        {[
+          ["https://www.yneet.in", "YNeet", "NEET preparation"],
+          ["https://raiseacademy.in", "Raise Academy", "coaching & career guidance"],
+          ["https://www.classcoach.in", "ClassCoach", "AI tests for teachers"],
+          ["https://vasulbook.com", "VasulBook", "collect fee dues"],
+          ["https://www.flystudies.com", "FlyStudies", "study abroad with AI"],
+          ["https://enikah.vasulbook.com", "ENikah", "Muslim matrimony"],
+          ["https://edeal.vasulbook.com", "EDeal", "local offers & ads"],
+          ["https://emart.vasulbook.com", "EMart", "local grocery shops"],
+          ["https://senda.vasulbook.com", "Senda", "bulk WhatsApp, SMS & email"],
+        ].map(([url, name, tag]) => (
+          <a key={name} href={`${url}/?utm_source=testmandi&utm_medium=footer`} title={tag} target="_blank" rel="noopener noreferrer" style={{ color: "#1c2b4a", fontWeight: 600, textDecoration: "none" }}>{name}</a>
+        ))}
       </span>
       <span style={{ fontSize: "0.78rem", color: "#9ca3af" }}>
         © {new Date().getFullYear()} TestMandi. All rights reserved.

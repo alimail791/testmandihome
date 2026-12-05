@@ -83,10 +83,16 @@ ${body}
   <a href="/">TestMandi</a><a href="/blog">Blog</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a>
   <a href="mailto:info@testmandi.in">info@testmandi.in</a><span>© ${new Date().getFullYear()} TestMandi</span>
 </div><div>
-  <span>More from our team:</span>
+  <span>Our websites:</span>
+  <a href="https://www.yneet.in/?utm_source=testmandi&amp;utm_medium=blog_footer">YNeet — NEET preparation</a>
+  <a href="https://raiseacademy.in/?utm_source=testmandi&amp;utm_medium=blog_footer">Raise Academy — coaching &amp; career guidance</a>
   <a href="https://www.classcoach.in/?utm_source=testmandi&amp;utm_medium=blog_footer">ClassCoach — AI tests for teachers</a>
-  <a href="https://yneet.in/?utm_source=testmandi&amp;utm_medium=blog_footer">YNeet — NEET preparation</a>
   <a href="https://vasulbook.com/?utm_source=testmandi&amp;utm_medium=blog_footer">VasulBook — collect fee dues</a>
+  <a href="https://www.flystudies.com/?utm_source=testmandi&amp;utm_medium=blog_footer">FlyStudies — study abroad with AI</a>
+  <a href="https://enikah.vasulbook.com/?utm_source=testmandi&amp;utm_medium=blog_footer">ENikah — Muslim matrimony</a>
+  <a href="https://edeal.vasulbook.com/?utm_source=testmandi&amp;utm_medium=blog_footer">EDeal — local offers &amp; ads</a>
+  <a href="https://emart.vasulbook.com/?utm_source=testmandi&amp;utm_medium=blog_footer">EMart — local grocery shops</a>
+  <a href="https://senda.vasulbook.com/?utm_source=testmandi&amp;utm_medium=blog_footer">Senda — bulk WhatsApp, SMS &amp; email</a>
 </div></footer>
 </body>
 </html>`;
