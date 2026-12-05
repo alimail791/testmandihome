@@ -54,6 +54,28 @@ const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 let testsCache = { data: null, fetchedAt: 0 };
 const TESTS_TTL_MS = 10 * 60 * 1000; // list refreshes more often than page cache
 
+// Free sample questions for a test page (empty unless the API offers them).
+const sampleCache = new Map();
+async function getTestSample(id) {
+  const hit = sampleCache.get(id);
+  if (hit && Date.now() - hit.at < 60 * 60 * 1000) return hit.questions;
+  try {
+    const res = await fetch(`${API_BASE}/api/tests/${encodeURIComponent(id)}/sample`);
+    const questions = res.ok ? ((await res.json()).questions || []) : [];
+    sampleCache.set(id, { at: Date.now(), questions });
+    return questions;
+  } catch {
+    return [];
+  }
+}
+
+function renderSampleBlock(questions) {
+  if (!questions?.length) return "";
+  const L = "ABCDEFGH";
+  return `<section id="sample-questions"><h2>Free sample questions</h2><p>Try ${questions.length} question${questions.length === 1 ? "" : "s"} from this test before you buy.</p><ol>${questions.map((q) => `
+    <li><p>${escapeHtml(q.text)}</p><ol type="A">${(q.options || []).map((o) => `<li>${escapeHtml(o)}</li>`).join("")}</ol>${Number.isInteger(q.correct) ? `<details><summary>Show answer</summary><p><strong>Answer: ${L[q.correct]}</strong>${q.explanation ? ` — ${escapeHtml(q.explanation)}` : ""}</p></details>` : ""}</li>`).join("")}</ol></section>`;
+}
+
 async function getAllTests() {
   if (testsCache.data && Date.now() - testsCache.fetchedAt < TESTS_TTL_MS) return testsCache.data;
   try {
@@ -196,7 +218,7 @@ function renderHomeDirectory(allTests) {
     </div>`;
 }
 
-function renderTestPageHtml(template, test, origin, allTests = []) {
+function renderTestPageHtml(template, test, origin, allTests = [], sample = []) {
   const topics = extractTopics(test);
   const questionCount = test.questionCount ?? test.questions?.length ?? 0;
   const seo = buildTestSeo(test);
@@ -232,7 +254,8 @@ function renderTestPageHtml(template, test, origin, allTests = []) {
     html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${escapeHtml(url)}$2`);
   }
 
-  // Real, crawlable visible content — no test questions/answers included,
+  // Real, crawlable visible content (plus up to 3 free sample questions for
+  // the official catalogue, the same ones the SPA shows to visitors),
   // just the same summary a shopper sees on the card before buying, plus
   // the real topic list pulled from the question bank so each page reads
   // as genuinely distinct content rather than one template with the exam
@@ -244,6 +267,7 @@ function renderTestPageHtml(template, test, origin, allTests = []) {
       <p>Category: ${escapeHtml(test.category || "General")} · Price: ${priceLabel} · Duration: ${escapeHtml(test.duration || "N/A")} minutes · ${escapeHtml(questionCount)} questions</p>
       <p><a href="${escapeHtml(url)}"><strong>${isFree ? "Start this free test" : `Buy for ${priceLabel} and start the test`}</strong></a>: sign up in a minute, attempt it online in your browser, and get your score, the correct answers and a topic-wise report as soon as you submit.</p>
       ${topics.length ? `<p>Topics covered: ${topics.map(escapeHtml).join(", ")}</p>` : ""}
+      ${renderSampleBlock(sample)}
       ${test.sellerName ? `<p>By ${escapeHtml(test.sellerName)}</p>` : ""}
       ${(() => {
         const related = relatedTests(test, allTests);
@@ -504,7 +528,7 @@ app.use(async (req, res, next) => {
   // the API list loaded — if the API is down we don't want to 404 real tests.
   if (!test) return tests.length ? res.status(404).sendFile(path.join(DIST_DIR, "index.html")) : next();
 
-  const html = renderTestPageHtml(baseTemplate(), test, origin, tests);
+  const html = renderTestPageHtml(baseTemplate(), test, origin, tests, await getTestSample(test.id));
   renderCache.set(cacheKey, { html, at: Date.now() });
   res.set("Content-Type", "text/html");
   res.send(html);
