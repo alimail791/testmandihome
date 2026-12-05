@@ -15,7 +15,7 @@ import {
   LogIn, LogOut, User, Landmark, ShieldCheck, CreditCard, Smartphone,
   Building2, ArrowDownToLine, Loader2, Lock, MessageCircle, Send, Bot,
   Share2, Copy, Bell, Gift, Timer, Megaphone, Check, Sparkles, ShieldOff, Package,
-  HelpCircle, Download, BarChart3, Heart, Tag, Mail, Phone, FileText,
+  HelpCircle, Download, Plane, BarChart3, Heart, Tag, Mail, Phone, FileText,
 } from "lucide-react";
 
 // recharts (and the d3 internals it pulls in) is a meaningful share of the
@@ -4335,6 +4335,12 @@ const SISTER_SITES = [
     pitch: "A simple credit ledger for shops and businesses: record who owes you, send payment reminders and collect your dues faster.",
     offer: "3 months free", cta: "Try VasulBook free",
   },
+  {
+    name: "FlyStudies", url: "https://www.flystudies.com/?utm_source=testmandi&utm_medium=referral", domain: "flystudies.com",
+    who: "For students going abroad", Icon: Plane,
+    pitch: "AI study-abroad platform: match courses with costs in rupees, check your SOP and documents for mistakes, and prepare your visa.",
+    offer: "Free to start", cta: "Plan your studies abroad",
+  },
 ];
 
 function SisterSites() {
@@ -4436,6 +4442,7 @@ function SiteFooter({ onNavigate }) {
         <a href="https://www.classcoach.in/?utm_source=testmandi&utm_medium=footer" target="_blank" rel="noopener noreferrer" style={{ color: "#1c2b4a", fontWeight: 600, textDecoration: "none" }}>ClassCoach</a>
         <a href="https://vasulbook.com/?utm_source=testmandi&utm_medium=footer" target="_blank" rel="noopener noreferrer" style={{ color: "#1c2b4a", fontWeight: 600, textDecoration: "none" }}>VasulBook</a>
         <a href="https://www.yneet.in/?utm_source=testmandi&utm_medium=footer" target="_blank" rel="noopener noreferrer" style={{ color: "#1c2b4a", fontWeight: 600, textDecoration: "none" }}>YNeet</a>
+        <a href="https://www.flystudies.com/?utm_source=testmandi&utm_medium=footer" target="_blank" rel="noopener noreferrer" style={{ color: "#1c2b4a", fontWeight: 600, textDecoration: "none" }}>FlyStudies</a>
       </span>
       <span style={{ fontSize: "0.78rem", color: "#9ca3af" }}>
         © {new Date().getFullYear()} TestMandi. All rights reserved.
