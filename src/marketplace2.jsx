@@ -368,6 +368,48 @@ function PreviewModal({ item, onClose, onBuy, owned }) {
   );
 }
 
+// Free sample questions (with answers) on a test's page. The server returns
+// them only for the official TestMandi catalogue; for any other test the list
+// is empty and nothing is shown.
+function SampleQuestions({ testId }) {
+  const [qs, setQs] = useState(null);
+  const [open, setOpen] = useState({});
+  useEffect(() => {
+    setQs(null); setOpen({});
+    if (!testId) return;
+    let alive = true;
+    api.getTestSample(testId).then((d) => { if (alive) setQs(d.questions || []); }).catch(() => { if (alive) setQs([]); });
+    return () => { alive = false; };
+  }, [testId]);
+  if (!qs || !qs.length) return null;
+  const L = "ABCDEFGH";
+  return (
+    <section className="tpt-section" id="sample-questions">
+      <h2>Free sample questions</h2>
+      <p style={{ fontSize: 13, color: T.muted, marginTop: -4 }}>Try {qs.length} question{qs.length === 1 ? "" : "s"} from this test before you buy.</p>
+      <ol style={{ paddingLeft: 20, display: "grid", gap: 16 }}>
+        {qs.map((q, i) => (
+          <li key={i}>
+            <div style={{ whiteSpace: "pre-wrap", marginBottom: 6 }}>{q.text}</div>
+            <ol type="A" style={{ paddingLeft: 20, margin: "0 0 6px" }}>
+              {q.options.map((o, j) => (
+                <li key={j} style={open[i] && j === q.correct ? { fontWeight: 600, color: T.green || "#15803d" } : undefined}>{o}</li>
+              ))}
+            </ol>
+            {Number.isInteger(q.correct) && (open[i] ? (
+              <div style={{ fontSize: 13.5, background: "rgba(0,0,0,0.03)", padding: "8px 10px", borderRadius: 8 }}>
+                <b>Answer: {L[q.correct]}</b>{q.explanation ? <> — {q.explanation}</> : null}
+              </div>
+            ) : (
+              <button type="button" className="tpt-btn tpt-btn-sm" onClick={() => setOpen((s) => ({ ...s, [i]: true }))}>Show answer</button>
+            ))}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 export function ProductPage({
   item, loading, notFound, allTests, allResources, bundles, owned, purchasedBundleIds,
   wishlisted, onToggleWishlist, onBuy, onBuyBundle, onOwnedAction, onOpen, onBack, session,
@@ -611,6 +653,8 @@ export function ProductPage({
         )}
         {isRes && <p style={{ fontSize: 13, color: T.muted }}>Licence: for use by one teacher with their own students. Please don't re-share the file publicly.</p>}
       </section>
+
+      {!isRes && <SampleQuestions testId={item.id} />}
 
       <section className="tpt-section" ref={reviewsRef} style={{ scrollMarginTop: 80 }}>
         <h2>Reviews {item.ratingCount ? <span style={{ fontSize: 15, color: T.muted, fontWeight: 400 }}>({item.ratingCount})</span> : null}</h2>

@@ -187,6 +187,7 @@ export const api = {
 
   // ---- reviews ----
   getTestReviews: (testId) => request(`/api/tests/${testId}/reviews`),
+  getTestSample: (testId) => request(`/api/tests/${testId}/sample`, { auth: false }),
 
   // ---- wishlist ----
   addToWishlist: (testId) => request(`/api/wishlist/${testId}`, { method: "POST" }),
