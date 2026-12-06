@@ -81,7 +81,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 ${body}
 <footer><div>
   <a href="/">TestMandi</a><a href="/blog">Blog</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a>
-  <a href="mailto:info@testmandi.in">info@testmandi.in</a><span>© ${new Date().getFullYear()} TestMandi</span>
+  <a href="mailto:info@testmandi.in">info@testmandi.in</a><a href="https://partners.neetseries.in/?utm_source=testmandi&amp;utm_medium=blog_footer">Start your own NEET test series → NEET Series</a><span>© ${new Date().getFullYear()} TestMandi</span>
 </div><div>
   <span>Our websites:</span>
   <a href="https://www.yneet.in/?utm_source=testmandi&amp;utm_medium=blog_footer">YNeet — NEET preparation</a>
