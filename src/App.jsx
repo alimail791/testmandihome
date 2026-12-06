@@ -4379,9 +4379,29 @@ function SisterSites() {
   );
 }
 
+// NEET Series: white-label NEET test series for teachers and YouTubers.
+// Kept separate from the "More from Raise Academy" family on purpose.
+const NEET_SERIES_URL = "https://partners.neetseries.in/?utm_source=testmandi&utm_medium=";
+function NeetSeriesPromo() {
+  return (
+    <section aria-labelledby="neetseries-title" style={{ marginTop: 40, padding: "0 20px" }}>
+      <div style={{ maxWidth: 1080, margin: "0 auto", background: "#1c2b4a", color: "#fff", borderRadius: 14, padding: "26px 24px", display: "flex", flexWrap: "wrap", gap: 18, alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ flex: "1 1 420px" }}>
+          <div style={{ fontSize: 12, letterSpacing: 1.2, textTransform: "uppercase", color: "#f5c27a", fontWeight: 700 }}>For NEET teachers, YouTubers & Instagram pages</div>
+          <h2 id="neetseries-title" style={{ fontFamily: "var(--font-display)", fontSize: 24, margin: "6px 0 6px", fontWeight: 400 }}>Launch your own NEET test series under your brand</h2>
+          <div style={{ fontSize: 14, opacity: 0.85, lineHeight: 1.5 }}>1,200+ ready NEET tests, PYQs and rank analysis with your name, logo and price. Live in 1 day, zero tech work.</div>
+        </div>
+        <a href={`${NEET_SERIES_URL}home_banner`} target="_blank" rel="noopener" style={{ background: "#e8a33d", color: "#1c2b4a", fontWeight: 700, padding: "12px 20px", borderRadius: 10, textDecoration: "none", whiteSpace: "nowrap" }}>Start free at NEET Series →</a>
+      </div>
+    </section>
+  );
+}
+
 function SiteFooter({ onNavigate }) {
+  const onHome = typeof window !== "undefined" && window.location.pathname === "/";
   return (
     <>
+    {onHome && <NeetSeriesPromo />}
     <SisterSites />
     <footer
       style={{
@@ -4453,6 +4473,9 @@ function SiteFooter({ onNavigate }) {
           <a key={name} href={`${url}/?utm_source=testmandi&utm_medium=footer`} title={tag} target="_blank" rel="noopener noreferrer" style={{ color: "#1c2b4a", fontWeight: 600, textDecoration: "none" }}>{name}</a>
         ))}
       </span>
+      <a href={`${NEET_SERIES_URL}footer`} target="_blank" rel="noopener" style={{ color: "#1c2b4a", fontWeight: 600, textDecoration: "none" }}>
+        Start your own NEET test series → NEET Series
+      </a>
       <span style={{ fontSize: "0.78rem", color: "#9ca3af" }}>
         © {new Date().getFullYear()} TestMandi. All rights reserved.
       </span>
